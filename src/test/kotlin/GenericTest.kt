@@ -4,6 +4,6 @@ import kotlin.test.assertEquals
 class GenericTest{
     @Test
     fun isThisThingOn(){
-	assertEquals(421, 2*21)
+	assertEquals(42, 2*21)
     }
 }
