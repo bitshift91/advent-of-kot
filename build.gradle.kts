@@ -11,3 +11,7 @@ tasks {
         gradleVersion = "9.2.1"
     }
 }
+
+tasks.test {
+    useJUnitPlatform()
+}
