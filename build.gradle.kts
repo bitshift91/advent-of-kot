@@ -1,5 +1,6 @@
 plugins {
     kotlin("jvm") version "2.2.21"
+    application
 }
 
 dependencies {
@@ -11,6 +12,11 @@ tasks {
         gradleVersion = "9.2.1"
     }
 }
+
+application {
+    mainClass = "wtf.bitshift.aoc.MainKt"
+}
+
 
 tasks.test {
     useJUnitPlatform()
