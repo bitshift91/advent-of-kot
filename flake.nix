@@ -15,8 +15,8 @@
 					pkgs = nixpkgs.legacyPackages.${system};
 					jdk = pkgs.jdk21;
 				in {
-					default = pkgs.mkShell {
-						packages = [ jdk pkgs.git];
+					default = pkgs.mkShellNoCC {
+						packages = [ jdk ];
 						env.JAVA_HOME = jdk.home;
 						shellHook = ''
 							ln -sfn ${jdk.home} .jdk
