@@ -16,7 +16,7 @@
 					jdk = pkgs.jdk21;
 				in {
 					default = pkgs.mkShell {
-						packages = [ jdk ];
+						packages = [ jdk pkgs.git];
 						env.JAVA_HOME = jdk.home;
 						shellHook = ''
 							ln -sfn ${jdk.home} .jdk
