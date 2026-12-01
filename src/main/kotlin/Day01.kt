@@ -1,21 +1,16 @@
-fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
+package wtf.bitshift.aoc.year2026
+
+import wtf.bitshift.aoc.Counter
+import wtf.bitshift.aoc.readInput
+
+
+fun day1() {
+    val testInput = readInput("day1")
+
+    val c = Counter(testInput)
+    val part1 = c.most_common_keys(3).map { elem -> elem.toInt() }.foldRight(1, {a, b->a*b})
+    val part2 = c.least_common_keys(3).map { elem -> elem.toInt() }.foldRight(1, {a, b->a*b})
+
+    println("Part1: ${part1}")
+    println("Part2: ${part2}")
     }
-
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
-
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
-
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
-}

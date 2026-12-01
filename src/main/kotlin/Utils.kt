@@ -1,12 +1,51 @@
+package wtf.bitshift.aoc
+
 import java.math.BigInteger
 import java.security.MessageDigest
 import kotlin.io.path.Path
 import kotlin.io.path.readText
 
+
 /**
- * Reads lines from the given input txt file.
+ * Barebones implementation of collections.Counter from python
  */
-fun readInput(name: String) = Path("inputs/$name.txt").readText().trim().lines()
+class Counter<T>(items: Collection<T>){
+    val counts: MutableList<Pair<T, Int>> = mutableListOf()
+
+    init {
+        val countMap :MutableMap<T, Int> = mutableMapOf()
+        for (item in items){
+            countMap[item] = countMap.getOrDefault(item, 0) + 1
+        }
+
+        for ((key, value) in countMap.entries){
+            counts.add(Pair(key, value))  // key -> count pairs
+        }
+    }
+
+    fun most_common_keys(num: Int): List<T>{
+        val sorted = counts.sortedByDescending { p -> p.second }
+        val out: MutableList<T> = mutableListOf()
+        for (i in 0..<num){
+            out.add(sorted[i].first)
+        }
+        return out
+    }
+
+    fun least_common_keys(num: Int): List<T>{
+        val sorted = counts.sortedBy { p -> p.second }
+        val out: MutableList<T> = mutableListOf()
+        for (i in 0..<num){
+            out.add(sorted[i].first)
+        }
+        return out
+    }
+}
+
+/**
+ * Reads lines from the given input file.
+ */
+fun readInput(name: String) = Path("inputs/$name").readText().trim().lines()
 
 /**
  * Converts string to md5 hash.

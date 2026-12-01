@@ -1,5 +1,7 @@
 package wtf.bitshift.aoc
 
+import wtf.bitshift.aoc.year2026.*
+
 fun main() {
-    println("Hello world!")
+    day1()
 }
