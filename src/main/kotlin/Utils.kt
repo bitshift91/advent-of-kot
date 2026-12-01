@@ -10,7 +10,7 @@ import kotlin.io.path.readText
  * Barebones implementation of collections.Counter from python
  */
 class Counter<T>(items: Collection<T>){
-    val counts: MutableList<Pair<T, Int>> = mutableListOf()
+    private val counts: MutableList<Pair<T, Int>> = mutableListOf()
 
     init {
         val countMap :MutableMap<T, Int> = mutableMapOf()
@@ -23,7 +23,7 @@ class Counter<T>(items: Collection<T>){
         }
     }
 
-    fun most_common_keys(num: Int): List<T>{
+    fun mostCommonKeys(num: Int): List<T>{
         val sorted = counts.sortedByDescending { p -> p.second }
         val out: MutableList<T> = mutableListOf()
         for (i in 0..<num){
@@ -32,7 +32,7 @@ class Counter<T>(items: Collection<T>){
         return out
     }
 
-    fun least_common_keys(num: Int): List<T>{
+    fun leastCommonKeys(num: Int): List<T>{
         val sorted = counts.sortedBy { p -> p.second }
         val out: MutableList<T> = mutableListOf()
         for (i in 0..<num){
