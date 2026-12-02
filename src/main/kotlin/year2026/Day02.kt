@@ -1,36 +1,37 @@
 package wtf.bitshift.aoc.year2026
+
 import wtf.bitshift.aoc.Day
 
 
-object Day02: Day{
+object Day02 : Day {
     override val year = 2026
     override val day = 2
 
     private val WAYPOINTS = listOf("r", "o", "y", "g", "b", "v")
 
 
-    private fun getDistance(waypoint1: String, waypoint2: String): Int{
+    private fun getDistance(waypoint1: String, waypoint2: String): Int {
         /**
          * Returns the distance between two waypoints
          */
         val curPos = WAYPOINTS.indexOf(waypoint1)
         var targetPos = WAYPOINTS.indexOf(waypoint2)
 
-        if (curPos == targetPos){
+        if (curPos == targetPos) {
             return 6
         }
 
-        if (targetPos<curPos){
+        if (targetPos < curPos) {
             // 5 -> 4 is 5 steps
-            targetPos+=6  // carryover the list
+            targetPos += 6  // carryover the list
         }
         return targetPos - curPos
     }
 
-    fun runProgram(program: String): Long{
+    fun runProgram(program: String): Long {
         var curPosition = "r"
         var totalDistance: Long = 0
-        for (c in program){
+        for (c in program) {
             val target = c.toString()
             val dist = getDistance(curPosition, target)
             //println("At ${curPosition} traveling to ${target}. Distance is ${dist}")
@@ -48,7 +49,7 @@ object Day02: Day{
     }
 
 
-    fun rearrange(data: String): String{
+    fun rearrange(data: String): String {
         /**
          * Rearrange the program. Optimal longest distances would be
          * r -> v -> b -> g -> y -> o
@@ -56,7 +57,7 @@ object Day02: Day{
          * To not be arsed to implement a custom ordering, replace the chars with nums
          * And use kotlins sort, as that can also sort numbers in strings
          */
-        var new = data.replace('r','6')
+        var new = data.replace('r', '6')
         new = new.replace('o', '1')
         new = new.replace('y', '2')
         new = new.replace('g', '3')

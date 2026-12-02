@@ -6,7 +6,7 @@ import kotlin.io.path.Path
 import kotlin.io.path.readText
 
 
-interface Day{
+interface Day {
     val year: Int
     val day: Int
     fun part1(inputs: List<String>): Long
@@ -22,33 +22,33 @@ interface Day{
 /**
  * Barebones implementation of collections.Counter from python
  */
-class Counter<T>(items: Collection<T>){
+class Counter<T>(items: Collection<T>) {
     private val counts: MutableList<Pair<T, Int>> = mutableListOf()
 
     init {
-        val countMap :MutableMap<T, Int> = mutableMapOf()
-        for (item in items){
+        val countMap: MutableMap<T, Int> = mutableMapOf()
+        for (item in items) {
             countMap[item] = countMap.getOrDefault(item, 0) + 1
         }
 
-        for ((key, value) in countMap.entries){
+        for ((key, value) in countMap.entries) {
             counts.add(Pair(key, value))  // key -> count pairs
         }
     }
 
-    fun mostCommonKeys(num: Int): List<T>{
+    fun mostCommonKeys(num: Int): List<T> {
         val sorted = counts.sortedByDescending { p -> p.second }
         val out: MutableList<T> = mutableListOf()
-        for (i in 0..<num){
+        for (i in 0..<num) {
             out.add(sorted[i].first)
         }
         return out
     }
 
-    fun leastCommonKeys(num: Int): List<T>{
+    fun leastCommonKeys(num: Int): List<T> {
         val sorted = counts.sortedBy { p -> p.second }
         val out: MutableList<T> = mutableListOf()
-        for (i in 0..<num){
+        for (i in 0..<num) {
             out.add(sorted[i].first)
         }
         return out
