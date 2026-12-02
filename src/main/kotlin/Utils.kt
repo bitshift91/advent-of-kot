@@ -6,6 +6,19 @@ import kotlin.io.path.Path
 import kotlin.io.path.readText
 
 
+interface Day{
+    val year: Int
+    val day: Int
+    fun part1(inputs: List<String>): Long
+    fun part2(inputs: List<String>): Long
+    fun run() {
+        val inputs = readInput("${year}_${day}")
+        println("${year}.${day} Part 1: ${part1(inputs)}")
+        println("${year}.${day} Part 2: ${part2(inputs)}")
+    }
+}
+
+
 /**
  * Barebones implementation of collections.Counter from python
  */

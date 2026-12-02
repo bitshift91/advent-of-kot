@@ -3,5 +3,6 @@ package wtf.bitshift.aoc
 import wtf.bitshift.aoc.year2026.*
 
 fun main() {
-    day1()
+    Day01.run()
+    Day02.run()
 }
