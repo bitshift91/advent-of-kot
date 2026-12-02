@@ -1,4 +1,5 @@
-import wtf.bitshift.aoc.year2026.Day01
+package wtf.bitshift.aoc.year2026
+
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
