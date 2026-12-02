@@ -1,4 +1,4 @@
-import wtf.bitshift.aoc.Counter
+package wtf.bitshift.aoc
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
