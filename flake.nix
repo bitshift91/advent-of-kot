@@ -16,7 +16,7 @@
 					jdk = pkgs.jdk21;
 				in {
 					default = pkgs.mkShellNoCC {
-						packages = [ jdk ];
+						packages = [ jdk pkgs.ktlint ];
 						env.JAVA_HOME = jdk.home;
 						shellHook = ''
 							ln -sfn ${jdk.home} .jdk

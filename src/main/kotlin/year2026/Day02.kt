@@ -2,15 +2,16 @@ package wtf.bitshift.aoc.year2026
 
 import wtf.bitshift.aoc.Day
 
-
 object Day02 : Day {
     override val year = 2026
     override val day = 2
 
     private val WAYPOINTS = listOf("r", "o", "y", "g", "b", "v")
 
-
-    private fun getDistance(waypoint1: String, waypoint2: String): Int {
+    private fun getDistance(
+        waypoint1: String,
+        waypoint2: String,
+    ): Int {
         /**
          * Returns the distance between two waypoints
          */
@@ -23,7 +24,7 @@ object Day02 : Day {
 
         if (targetPos < curPos) {
             // 5 -> 4 is 5 steps
-            targetPos += 6  // carryover the list
+            targetPos += 6 // carryover the list
         }
         return targetPos - curPos
     }
@@ -34,7 +35,7 @@ object Day02 : Day {
         for (c in program) {
             val target = c.toString()
             val dist = getDistance(curPosition, target)
-            //println("At ${curPosition} traveling to ${target}. Distance is ${dist}")
+            // println("At ${curPosition} traveling to ${target}. Distance is ${dist}")
             totalDistance += dist
             curPosition = target
         }
@@ -47,7 +48,6 @@ object Day02 : Day {
          */
         return runProgram(inputs[0])
     }
-
 
     fun rearrange(data: String): String {
         /**

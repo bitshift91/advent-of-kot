@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-	testImplementation(kotlin("test"))
+    testImplementation(kotlin("test"))
 }
 
 tasks {
@@ -16,7 +16,6 @@ tasks {
 application {
     mainClass = "wtf.bitshift.aoc.MainKt"
 }
-
 
 tasks.test {
     useJUnitPlatform()
